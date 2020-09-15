@@ -1,4 +1,4 @@
-<h2>The „Hello World“ of the Sandbox engine.</h2>
+<h3>The „Hello World“ of the Sandbox engine.</h3>
 
 ```Java
 package com.programm.sandbox.tests.wiki;
