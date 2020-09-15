@@ -17,6 +17,8 @@ public class SandboxHelloWorld extends SandboxApp {
     @Override
     public SceneManager init(SceneManager manager) {
         Scene scene = manager.createAndRegisterScene(SCENE);
+        manager.setInitialScene(SCENE);
+
         UiManager ui = manager.getUiForScene(scene);
         ui.add(new UiTextLabel(„Hello World!“), UiConstants.CENTER);
         
