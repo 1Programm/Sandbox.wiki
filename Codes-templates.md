@@ -3,28 +3,34 @@
 ```Java
 package com.programm.sandbox.tests;
 
-import com.programm.sandbox.gfx.ui.UiConstants;
-import com.programm.sandbox.gfx.ui.UiManager;
-import com.programm.sandbox.gfx.ui.UiTextLabel;
+import com.programm.sandbox.AppConfig;
 import com.programm.sandbox.SandboxApp;
-import com.programm.sandbox.SceneManager;
 import com.programm.sandbox.Scene;
+import com.programm.sandbox.SceneManager;
+import com.programm.sandbox.environment.BasicPlatformerEnvironment;
+import com.programm.sandbox.environment.SceneEnvironment;
 
+@AppConfig(appName = "Hello World App")
 public class SandboxHelloWorld extends SandboxApp {
 
-    public static final String SCENE = „sandboxHelloWorldScene“;
+    public static final String NAME = "sandboxHelloWorldScene";
+    private static final double SCENE_MAIN_GRAVITY = 0.8;
 
     @Override
     public SceneManager init(SceneManager manager) {
-        Scene scene = manager.createAndRegisterScene(SCENE);
-        manager.setInitialScene(SCENE);
+        Scene mainScene = manager.createAndRegisterScene(NAME);
+        SceneEnvironment environment = new BasicPlatformerEnvironment(SCENE_MAIN_GRAVITY);
+        mainScene.setEnvironment(environment);
 
-        UiManager ui = manager.getUiForScene(scene);
-        ui.add(new UiTextLabel(„Hello World!“), UiConstants.CENTER);
-        
+        manager.viewScene(NAME);
+
         return manager;
     }
 
+    @Override
+    public void start(String[] args) {
+        super.start(args);
+    }
 }
 
 ```
